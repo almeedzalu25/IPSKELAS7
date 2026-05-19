@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif IPS Kelas 7 - Bab 1</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .tabs-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: table;
+            width: 100%;
+            background-color: #ecf0f1;
+            border-bottom: 2px solid #d5dbdb;
+        }
+
+        .tab-link {
+            display: table-cell;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-link:hover {
+            background-color: #e2e8f0;
+            color: #2c3e50;
+        }
+
+        .tab-link.active {
+            background-color: white;
+            color: #1e3c72;
+            border-bottom: 3px solid #1e3c72;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 35px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #1e3c72;
+            border-left: 5px solid #2a5298;
+            padding-left: 12px;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: #f0f4f8;
+            border-left: 4px solid #2a5298;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .modern-box {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #4a5568;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .badge.now {
+            background-color: #e53e3e;
+            color: white;
+        }
+
+        .grid-two {
+            display: table;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .grid-col {
+            display: table-cell;
+            width: 50%;
+            padding: 0 10px;
+            vertical-align: top;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            color: #4a5568;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .family-tree {
+            text-align: center;
+            background: #fffdf9;
+            border: 2px dashed #b794f4;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+
+        .tree-node {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #9f7aea;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .tree-line {
+            height: 20px;
+            width: 2px;
+            background: #b794f4;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: #fffaf0;
+            border: 1px solid #feebc8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .activity-item {
+            background: white;
+            border-left: 4px solid #dd6b20;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MODUL INTERAKTIF IPS KELAS 7</h1>
+        <p>Fase D (Kurikulum Merdeka) &bull; Bab 1: Keluarga Awal Kehidupan</p>
+    </header>
+
+    <div class="tabs-container">
+        <div class="tabs-header">
+            <div class="tab-link active" onclick="openTab(event, 'pengantar')">Pengantar</div>
+            <div class="tab-link" onclick="openTab(event, 'keberadaan')">A. Keberadaan Diri</div>
+            <div class="tab-link" onclick="openTab(event, 'lingkungan')">B. Lingkungan Sekitar</div>
+            <div class="tab-link" onclick="openTab(event, 'sosialisasi')">C. Sosialisasi</div>
+            <div class="tab-link" onclick="openTab(event, 'kebutuhan')">D. Kebutuhan Hidup</div>
+            <div class="tab-link" onclick="openTab(event, 'refleksi')">Lembar Refleksi</div>
+        </div>
+
+        <!-- TAB: PENGANTAR -->
+        <div id="pengantar" class="tab-content active">
+            <h2>Mengapa Kita Mulai dari Keluarga?</h2>
+            <p>Pernahkah kamu berpikir mengapa pelajaran Ilmu Pengetahuan Sosial (IPS) di tingkat SMP dimulai dengan membahas diri sendiri dan lingkungan keluarga? Mengapa kita tidak langsung melompat untuk mempelajari sejarah dunia, peta benua, atau teori ekonomi global?</p>
+            
+            <div class="highlight-box">
+                <strong>Laboratorium Sosial Pertama:</strong><br>
+                Kombinasi interaksi sosial, pembentukan karakter, nilai moral, dan aturan dasar bermasyarakat tidak dipelajari pertama kali di sekolah ataupun internet, melainkan di dalam rumah melalui kehangatan keluarga. Keluarga adalah fondasi paling awal dari seluruh struktur sosial yang ada di dunia.
+            </div>
+            <p>Melalui bab ini, kamu diajak untuk merefleksikan keberadaan dirimu, memahami ruang geografis tempat kamu berpijak, menyaring pengaruh interaksi digital modern, hingga mengenali bagaimana cara cerdas mengelola kebutuhan hidup di era masa kini.</p>
+        </div>
+
+        <!-- TAB: KEBERADAAN DIRI -->
+        <div id="keberadaan" class="tab-content">
+            <h2>A. Keberadaan Diri dan Keluarga</h2>
+            <p>Setiap manusia memiliki cerita unik mengenai dari mana mereka berasal. Memahami sejarah asal-usul keluarga membantu kita membangun identitas diri yang kuat dan menumbuhkan rasa menghargai terhadap generasi sebelum kita.</p>
+            
+            <h3>1. Silsilah Keluarga: Garis Waktu Kehidupanmu</h3>
+            <p>Silsilah keluarga adalah sebuah bagan terstruktur yang menggambarkan hubungan kekerabatan dan asal-usul keluarga dalam beberapa generasi. Mari perhatikan ilustrasi visual bagan silsilah tiga generasi di bawah ini:</p>
+
+            <div class="family-tree">
+                <span class="badge">Generasi 1 (Akar)</span><br>
+                <div class="tree-node" style="background:#4a5568;">Kakek & Nenek (Pihak Ayah)</div>
+                <div class="tree-node" style="background:#4a5568;">Kakek & Nenek (Pihak Ibu)</div>
+                <div class="tree-line"></div>
+                <span class="badge">Generasi 2 (Batang)</span><br>
+                <div class="tree-node" style="background:#2b6cb0;">Ayah</div>
+                <div class="tree-node" style="background:#2b6cb0;">Ibu</div>
+                <div class="tree-line"></div>
+                <span class="badge">Generasi 3 (Ranting)</span><br>
+                <div class="tree-node">Kakak</div>
+                <div class="tree-node" style="background:#319795;">Kamu</div>
+                <div class="tree-node">Adik</div>
+            </div>
+
+            <h3>2. Improvisasi Zaman Sekarang: Keluarga Era Digital</h3>
+            <div class="modern-box">
+                <span class="badge now">Kondisi Saat Ini</span>
+                <p>Dokumentasi silsilah dan kedekatan keluarga kini tidak lagi sebatas kertas album fisik yang disimpan di lemari tua. Generasi saat ini mempraktikkan penguatan hubungan keluarga lewat teknologi:</p>
+                <ul>
+                    <li><strong>Grup WhatsApp Keluarga:</strong> Ruang interaksi harian tempat bertukar kabar, foto, pengingat ibadah, hingga ucapan selamat secara instan tanpa sekat jarak.</li>
+                    <li><strong>Arsip Digital (Cloud Storage):</strong> Foto-foto jadul masa muda orang tua atau kakek-nenek kini beralih rupa menjadi file digital terenkripsi yang aman di Google Photos atau iCloud, menjaga memori keluarga agar tidak rusak dimakan waktu.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB: LINGKUNGAN SEKITAR -->
+        <div id="lingkungan" class="tab-content">
+            <h2>B. Mengenal Lingkungan Sekitar (Ruang & Geografis)</h2>
+            <p>Setelah memahami diri dalam lingkup keluarga, saatnya kita memperluas pandangan pada ruang geografis tempat kita tinggal. Manusia senantiasa membutuhkan pengetahuan spasial (keruangan) agar dapat beraktivitas dengan efektif.</p>
+
+            <div class="grid-two">
+                <div class="grid-col">
+                    <div class="modern-box" style="height:100%;">
+                        <h3>Unsur-Unsur Peta Konvensional</h3>
+                        <p>Secara mendasar, pemahaman ruang memerlukan kemampuan membaca komponen peta kertas/atlas, meliputi:</p>
+                        <ul>
+                            <li><strong>Judul Peta:</strong> Menjelaskan isi informasi wilayah.</li>
+                            <li><strong>Skala:</strong> Perbandingan jarak di peta dengan jarak nyata.</li>
+                            <li><strong>Orientasi:</strong> Penunjuk arah mata angin (Utara).</li>
+                            <li><strong>Simbol Peta:</strong> Gambar penanda objek asli (seperti garis biru untuk sungai).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-col">
+                    <div class="modern-box" style="height:100%; border-left: 4px solid #319795;">
+                        <span class="badge now">Kondisi Saat Ini</span>
+                        <h3>Aplikasi Peta Digital & Ojek Online</h3>
+                        <p>Di era sekarang, penerapan ilmu pemetaan telah terintegrasi penuh dalam aktivitas harian siswa melalui ponsel pintar:</p>
+                        <ul>
+                            <li><strong>Konektivitas Spasial Nyata:</strong> Fitur <em>Share Location</em> pada WhatsApp memudahkan penemuan lokasi secara presisi.</li>
+                            <li><strong>Geografi Aplikasi:</strong> Memesan layanan transportasi atau makanan (GoJek / Grab) melatih siswa membaca rute, memahami estimasi waktu, menganalisis kemacetan, serta memantau pergerakan kurir secara dinamis.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: SOSIALISASI -->
+        <div id="sosialisasi" class="tab-content">
+            <h2>C. Sosialisasi dalam Masyarakat</h2>
+            <p><strong>Sosialisasi</strong> merupakan proses belajar sepanjang hayat yang dilalui individu untuk mengadopsi, memahami, dan mempraktikkan nilai (hal yang dianggap baik/buruk) serta norma (aturan resmi/adat) yang berlaku di masyarakat.</p>
+
+            <h3>Agen-Agen Sosialisasi Utama</h3>
+            <p>Karakter, kepribadian, dan pola pikirmu dibentuk oleh empat pilar agen sosialisasi berikut:</p>
+            <ol>
+                <li><strong>Keluarga (Primer):</strong> Fondasi utama tempat penanaman tata krama dasar, keagamaan, dan bahasa pertama.</li>
+                <li><strong>Teman Sebaya (Peer Group):</strong> Lingkungan tempat belajar kesetaraan, negosiasi, solidaritas, dan kerja sama tim.</li>
+                <li><strong>Sekolah (Formal):</strong> Tempat transfer ilmu pengetahuan, penanaman disiplin struktural, hukum formal, serta organisasi.</li>
+                <li><strong>Media Massa:</strong> Jendela informasi dunia luar yang membentuk persepsi publik secara masif.</li>
+            </ol>
+
+            <div class="modern-box">
+                <span class="badge now">Tantangan Era Media Sosial</span>
+                <h3>Dilema TikTok, Instagram, dan YouTube</h3>
+                <p>Bagi pelajar masa kini, paparan dari media sosial memiliki andil yang sangat kuat sebagai agen sosialisasi modern yang berjalan 24 jam non-stop:</p>
+                <ul>
+                    <li><strong>Dampak Positif:</strong> Akses tak terbatas pada konten edukasi visual, tutorial pemrograman dasar, kelas bahasa asing gratis, dan wadah menyalurkan kreativitas digital.</li>
+                    <li><strong>Dampak Negatif & Risiko:</strong> Paparan fenomena <em>cyberbullying</em>, dorongan gaya hidup konsumtif (FOMO), hingga kecenderungan meniru tren luar yang kerap bergeser dari norma kesopanan budaya ketimuran.</li>
+                </ul>
+                <p style="font-weight: 500; color: #e53e3e;">🔑 Kunci Utama: Pelajar harus memiliki keterampilan literasi digital untuk mem-filter (menyaring) tontonan sebelum menjadikannya tuntunan perilaku.</p>
+            </div>
+        </div>
+
+        <!-- TAB: KEBUTUHAN HIDUP -->
+        <div id="kebutuhan" class="tab-content">
+            <h2>D. Aktivitas Memenuhi Kebutuhan</h2>
+            <p>Manusia dibekali predikat sebagai makhluk ekonomi (<em>Homo Economicus</em>), artinya manusia akan selalu melakukan tindakan rasional demi memenuhi ragam kebutuhan hidupnya guna mencapai taraf kemakmuran.</p>
+
+            <h3>Klasifikasi Kebutuhan Berdasarkan Intensitas (Klasik)</h3>
+            <ul>
+                <li><strong>Kebutuhan Primer:</strong> Bersifat mutlak demi mempertahankan kelangsungan hidup (Pangan, Sandang, Papan).</li>
+                <li><strong>Kebutuhan Sekunder:</strong> Kebutuhan penunjang yang dipenuhi setelah primer aman (Buku bacaan, meja belajar, alat olahraga).</li>
+                <li><strong>Kebutuhan Tersier:</strong> Kebutuhan barang mewah bermotif meningkatkan status sosial (Perhiasan, liburan luar negeri).</li>
+            </ul>
+
+            <div class="highlight-box">
+                <span class="badge now" style="margin-bottom:5px;">Pergeseran Skala Prioritas Modern</span><br>
+                <strong>Internet, Gadget, & E-Commerce di Masa Kini:</strong>
+                <p>Perkembangan teknologi mengubah peta kebutuhan siswa secara radikal. Gadget dan kuota internet yang dahulunya dikategorikan sebagai pelengkap (sekunder/tersier), kini bergeser mendekati <strong>Kebutuhan Primer Pelajar</strong> akibat integrasi sistem sekolah digital (Google Classroom, pengerjaan tugas daring, ujian berbasis komputer).</p>
+                <p>Sistem pemenuhan pun bertransformasi. Melalui <em>E-commerce</em> (Shopee, Tokopedia) dan dompet digital (Dana, GoPay), transaksi ekonomi terjadi seketika secara virtual tanpa mengharuskan pertemuan fisik penjual-pembeli di pasar tradisional.</p>
+            </div>
+        </div>
+
+        <!-- TAB: REFLEKSI -->
+        <div id="refleksi" class="tab-content">
+            <h2>Lembar Aktivitas Siswa (Refleksi Mandiri)</h2>
+            <p>Uji pemahaman dan daya analisis kritismu terhadap materi Bab 1 dengan menyelesaikan tantangan eksploratif di bawah ini:</p>
+            
+            <div class="activity-card">
+                <div class="activity-item">
+                    <strong>1. Wawancara Silsilah & Nilai Keluarga</strong>
+                    <p>Lakukan diskusi santai dengan orang tuamu di rumah. Tanyakan 1 atau 2 tradisi/aturan unik keluarga yang diwariskan turun-temurun dari kakek-nenekmu terdahulu yang masih disiplin diterapkan di rumahmu hingga hari ini!</p>
+                </div>
+                <div class="activity-item">
+                    <strong>2. Analisis Ruang Spasial Digital</strong>
+                    <p>Buka aplikasi peta digital (Google Maps) di ponselmu. Amati posisi rumahmu, lalu identifikasikan batas-batas geografis lingkungan tempat tinggalmu secara mendetail (Sebutkan nama jalan/sungai/bangunan penanda yang berbatasan langsung di sebelah Utara, Selatan, Timur, dan Barat!).</p>
+                </div>
+                <div class="activity-item">
+                    <strong>3. Bijak Mengelola Kebutuhan & Sosial</strong>
+                    <p>Tuliskan masing-masing 2 contoh nyata dalam kehidupan harianmu sebagai pelajar mengenai: (a) Penggunaan kuota internet untuk pemenuhan kebutuhan primer belajar vs sekunder hiburan, serta (b) Cara kamu menyaring tren buruk yang kamu lihat di media sosial agar tidak merusak karakter dirimu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+        }
+        
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        
+        document.getElementById(tabName).className += " active";
+        evt.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>
